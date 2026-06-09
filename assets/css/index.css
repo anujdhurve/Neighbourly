@@ -1,0 +1,557 @@
+/* ── Base ────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #fff;
+    color: #1B4332;
+    overflow-x: hidden;
+}
+
+/* ══ HERO ════════════════════════════════════════════ */
+.hero {
+    width: 100%;
+    min-height: 88vh;
+    background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 50%, #40916C 100%);
+    display: flex;
+    align-items: center;
+    padding: 5rem 5%;
+    gap: 3rem;
+    position: relative;
+    /* REMOVED overflow:hidden — it was clipping stat cards and
+       creating invisible blocking layers over buttons on mobile */
+}
+
+/* Dot pattern — must be pointer-events:none and z-index:0
+   so it never intercepts taps on buttons below it           */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;   /* ← critical: never block clicks */
+    z-index: 0;
+}
+
+/* Every direct child of hero sits above the ::before layer */
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 580px;
+    position: relative;
+    z-index: 2;             /* above hero-visual on mobile stack */
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(116,198,157,0.2);
+    border: 1px solid rgba(116,198,157,0.4);
+    color: #74C69D;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    padding: 0.35rem 0.9rem;
+    border-radius: 99px;
+    margin-bottom: 1.25rem;
+}
+
+.hero-title {
+    font-family: 'Georgia', serif;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+}
+
+.hero-highlight { color: #74C69D; }
+
+.hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    max-width: 460px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 2;             /* always above any sibling layers */
+}
+
+/* ── Hero buttons ────────────────────────────────────── */
+.btn-primary-hero,
+.btn-secondary-hero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.75rem;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;  /* ← removes 300ms tap delay on iOS */
+    position: relative;
+    z-index: 2;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.btn-primary-hero {
+    background: #F4A261;
+    color: #fff;
+}
+.btn-primary-hero:hover,
+.btn-primary-hero:active { background: #e8894a; color: #fff; }
+
+.btn-secondary-hero {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.3);
+}
+.btn-secondary-hero:hover,
+.btn-secondary-hero:active { background: rgba(255,255,255,0.22); color: #fff; }
+
+/* Location pill */
+.location-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.7);
+    font-size: 0.83rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 99px;
+    position: relative;
+    z-index: 2;
+}
+
+/* ── Hero visual ─────────────────────────────────────── */
+.hero-visual {
+    flex: 1;
+    max-width: 480px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    /* Stat cards are absolutely positioned inside here.
+       Give this container a defined size so cards don't
+       overflow and block content outside it.             */
+    min-height: 320px;
+}
+
+.hero-illustration {
+    width: 100%;
+    max-width: 300px;
+    pointer-events: none;   /* illustration never steals taps */
+}
+
+.hero-illustration svg { width: 100%; height: auto; display: block; }
+
+/* Floating stat cards — contained WITHIN hero-visual */
+.stat-card {
+    position: absolute;
+    background: #fff;
+    border-radius: 12px;
+    padding: 0.7rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    font-size: 0.82rem;
+    white-space: nowrap;
+    pointer-events: none;   /* ← cards must NEVER block button taps */
+    animation: float 3s ease-in-out infinite;
+    z-index: 1;
+}
+
+.stat-card i        { font-size: 1.3rem; color: #52B788; }
+.stat-card strong   { display: block; font-size: 1rem; font-weight: 700; color: #1B4332; line-height: 1; }
+.stat-card span     { font-size: 0.72rem; color: #6c8f7d; }
+
+/* Positions relative to hero-visual container */
+.stat-card-1 { top: 0;   left: 0;   animation-delay: 0s; }
+.stat-card-2 { top: 45%; right: 0;  animation-delay: 1s; }
+.stat-card-3 { bottom: 0; left: 5%; animation-delay: 2s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+}
+
+/* ══ SHARED SECTION STYLES ═══════════════════════════ */
+.section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.section-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #52B788;
+    margin-bottom: 0.4rem;
+}
+
+.section-title {
+    font-family: 'Georgia', serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 700;
+    color: #1B4332;
+    margin-bottom: 2.5rem;
+}
+
+/* ══ HOW IT WORKS ════════════════════════════════════ */
+.how-section {
+    padding: 5rem 0;
+    background: #f8fdf9;
+    border-top: 1px solid #e0f0e8;
+    border-bottom: 1px solid #e0f0e8;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.step-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2rem 1.75rem;
+    border: 1px solid #e8f5ee;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.step-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(45,106,79,0.1);
+}
+
+.step-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.25rem;
+}
+
+.step-number {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.75rem;
+    font-family: 'Georgia', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #e8f5ee;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.step-card h3 {
+    font-family: 'Georgia', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1B4332;
+    margin-bottom: 0.6rem;
+}
+
+.step-card p {
+    font-size: 0.9rem;
+    color: #6c8f7d;
+    line-height: 1.65;
+}
+
+/* ══ RECENT ITEMS ════════════════════════════════════ */
+.items-section { padding: 5rem 0; background: #fff; }
+
+.items-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.items-header .section-title { margin-bottom: 0; }
+
+.see-all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #2D6A4F;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: gap 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.see-all-link:hover { gap: 0.7rem; color: #1B4332; }
+
+/* Category pills */
+.category-pills {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.pill {
+    padding: 0.45rem 1rem;
+    border-radius: 99px;
+    border: 1.5px solid #c8e6d4;
+    background: #fff;
+    color: #40916C;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+
+.pill:hover  { background: #e8f5ee; }
+.pill.active { background: #2D6A4F; color: #fff; border-color: #2D6A4F; }
+
+/* Items grid */
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+}
+
+/* Item card */
+.item-card {
+    border-radius: 14px;
+    border: 1px solid #e8f5ee;
+    overflow: hidden;
+    background: #fff;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.item-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(45,106,79,0.12);
+}
+
+.item-card-img {
+    width: 100%;
+    height: 200px;
+    background: #D8F3DC;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.item-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+    pointer-events: none;
+}
+
+.item-card:hover .item-card-img img { transform: scale(1.04); }
+
+.item-card-cond {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25rem 0.65rem;
+    border-radius: 99px;
+    letter-spacing: 0.3px;
+    pointer-events: none;
+}
+
+.cond-new     { background: #D8F3DC; color: #1B4332; }
+.cond-good    { background: #fef3e8; color: #b55a1a; }
+.cond-bad     { background: #fde8e8; color: #b91c1c; }
+.cond-too-bad { background: #fee2e2; color: #991b1b; }
+
+.item-card-body {
+    padding: 1.1rem 1.25rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.item-card-cat {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #52B788;
+}
+
+.item-card-name {
+    font-family: 'Georgia', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1B4332;
+    line-height: 1.3;
+}
+
+.item-card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.8rem;
+    color: #6c8f7d;
+}
+
+.item-card-meta i { margin-right: 0.3rem; }
+
+.item-card-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding: 0.6rem 1.1rem;
+    background: #2D6A4F;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: 8px;
+    text-decoration: none;
+    width: fit-content;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: background 0.18s, gap 0.2s;
+}
+
+.item-card-btn:hover,
+.item-card-btn:active { background: #1B4332; gap: 0.65rem; color: #fff; }
+
+.no-items-msg {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #6c8f7d;
+}
+
+.no-items-msg i { font-size: 3rem; margin-bottom: 1rem; display: block; color: #B7E4C7; }
+.no-items-msg a { color: #2D6A4F; font-weight: 600; }
+
+/* ══ CTA BANNER ══════════════════════════════════════ */
+.cta-banner {
+    background: linear-gradient(135deg, #1B4332, #2D6A4F);
+    padding: 4rem 5%;
+    text-align: center;
+}
+
+.cta-inner { max-width: 600px; margin: 0 auto; }
+
+.cta-banner h2 {
+    font-family: 'Georgia', serif;
+    font-size: clamp(1.75rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.75rem;
+}
+
+.cta-banner p {
+    color: rgba(255,255,255,0.7);
+    font-size: 1rem;
+    margin-bottom: 2rem;
+}
+
+.btn-cta-banner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 2.25rem;
+    background: #F4A261;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.btn-cta-banner:hover,
+.btn-cta-banner:active { background: #e8894a; color: #fff; }
+
+/* ══ FOOTER ══════════════════════════════════════════ */
+.footer {
+    width: 100%;
+    background: #f8fdf9;
+    color: #40916C;
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.85rem;
+    border-top: 1px solid #e0f0e8;
+}
+
+.footer a { color: #2D6A4F; text-decoration: none; margin: 0 0.5rem; }
+.footer a:hover { text-decoration: underline; }
+.footer-logo { height: 1rem; width: 1rem; vertical-align: middle; }
+
+/* ══ RESPONSIVE ══════════════════════════════════════ */
+@media (max-width: 1024px) {
+    .items-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 800px) {
+    .hero {
+        flex-direction: column;
+        min-height: auto;
+        padding: 3rem 5% 2.5rem;
+        text-align: center;
+        gap: 2rem;
+    }
+
+    .hero-content  { max-width: 100%; }
+    .hero-sub      { max-width: 100%; }
+    .hero-actions  { justify-content: center; }
+    .hero-visual   { display: none; } /* hide illustration+stat cards entirely on mobile */
+
+    .steps-grid    { grid-template-columns: 1fr; }
+    .items-grid    { grid-template-columns: repeat(2, 1fr); }
+    .items-header  { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 560px) {
+    .items-grid { grid-template-columns: 1fr; }
+
+    .btn-primary-hero,
+    .btn-secondary-hero {
+        width: 100%;
+        justify-content: center;
+    }
+}

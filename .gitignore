@@ -1,0 +1,32 @@
+# ── Neighbourly .gitignore ────────────────────────────
+
+# Environment & credentials — NEVER commit these
+.env
+.env.local
+.env.production
+
+# Uploaded user files
+uploads/*
+!uploads/.htaccess
+!uploads/.gitkeep
+
+# Composer dependencies
+includes/vendor/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# PHP logs
+*.log
+error_log
+
+# Composer lock (optional — remove this line if you want to commit it)
+# composer.lock

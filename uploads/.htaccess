@@ -1,0 +1,17 @@
+# ── Prevent PHP execution in uploads directory ────────
+# This stops uploaded files from being executed as PHP
+# even if someone uploads a .php file disguised as an image
+
+php_flag engine off
+Options -ExecCGI
+RemoveHandler .php .php3 .php4 .php5 .php7 .phtml .phar
+AddType text/plain .php .php3 .php4 .php5 .php7 .phtml .phar
+
+# ── Only allow image/media file types ─────────────────
+<FilesMatch "(?i)\.(php|php3|php4|php5|php7|phtml|phar|pl|py|cgi|sh|bash)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# ── Disable directory listing ──────────────────────────
+Options -Indexes
