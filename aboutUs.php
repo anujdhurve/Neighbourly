@@ -162,40 +162,41 @@
         <div class="team-grid">
 
             <!-- Member 1 — replace details as needed -->
-            <div class="team-card">
-                <div class="team-avatar" style="background: linear-gradient(135deg,#52B788,#2D6A4F);">
-                    <span>A</span>
-                </div>
-                <h3 class="team-name">Anuj Dhurve</h3>
-                <p class="team-role">Full Stack Developer</p>
-                <p class="team-bio">
-                    The one who said "I can build this" at 11pm before a deadline
-                    and actually did. Loves clean code almost as much as strong coffee.
-                </p>
-                <div class="team-socials">
-                    <a href="#" title="GitHub"><i class="fa-brands fa-github"></i></a>
-                    <a href="#" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="#" title="Email"><i class="fa-solid fa-envelope"></i></a>
-                </div>
-            </div>
+           <!-- Member 1 — replace details as needed -->
+<div class="team-card">
+    <div class="team-avatar" style="background: linear-gradient(135deg,#52B788,#2D6A4F);">
+        <span>A</span>
+    </div>
+    <h3 class="team-name">Ashna Roseline Bara</h3>
+    <p class="team-role">UI/UX & Frontend</p>
+    <p class="team-bio">
+        Made sure Neighbourly didn't look like a 2005 website. Has
+        strong opinions about button roundness. We respect that.
+    </p>
+    <div class="team-socials">
+        <a href="#" title="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#" title="Email"><i class="fa-solid fa-envelope"></i></a>
+    </div>
+</div>
 
-            <!-- Member 2 -->
-            <div class="team-card team-card-featured">
-                <div class="team-avatar" style="background: linear-gradient(135deg,#F4A261,#e8894a);">
-                    <span>B</span>
-                </div>
-                <h3 class="team-name">Ashna Roseline Bara</h3>
-                <p class="team-role">UI/UX & Frontend</p>
-                <p class="team-bio">
-                    Made sure Neighbourly didn't look like a 2005 website. Has
-                    strong opinions about button roundness. We respect that.
-                </p>
-                <div class="team-socials">
-                    <a href="#" title="GitHub"><i class="fa-brands fa-github"></i></a>
-                    <a href="#" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="#" title="Email"><i class="fa-solid fa-envelope"></i></a>
-                </div>
-            </div>
+<!-- Member 2 -->
+<div class="team-card team-card-featured">
+    <div class="team-avatar" style="background: linear-gradient(135deg,#F4A261,#e8894a);">
+        <span>B</span>
+    </div>
+    <h3 class="team-name">Anuj Dhurve</h3>
+    <p class="team-role">Full Stack Developer</p>
+    <p class="team-bio">
+        The one who said "I can build this" at 11pm before a deadline
+        and actually did. Loves clean code almost as much as strong coffee.
+    </p>
+    <div class="team-socials">
+        <a href="#" title="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#" title="Email"><i class="fa-solid fa-envelope"></i></a>
+    </div>
+</div>
 
             <!-- Member 3 -->
             <div class="team-card">
